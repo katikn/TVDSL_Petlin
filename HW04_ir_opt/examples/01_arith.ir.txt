@@ -1,0 +1,28 @@
+# Оптимизации: alg,const,cse,dce
+
+== test_arith ==
+-- IR до оптимизаций --
+entry:
+  %t1 = mul 20 2
+  a = add 10 %t1
+  b = mul x 0
+  c = add x 0
+  d = sub x x
+  e = mul c 1
+  %t3 = add a b
+  %t2 = add %t3 d
+  res = add %t2 e
+  ret res
+-- IR после оптимизаций --
+entry:
+  c = mov x
+  e = mov c
+  res = add 50 e
+  ret res
+-- Раскраска временных (после) --
+  (нет временных)
+-- Метрики (до -> после) --
+  instrs    10 ->    4
+  blocks     1 ->    1
+  temps      3 ->    0
+  colors     1 ->    0

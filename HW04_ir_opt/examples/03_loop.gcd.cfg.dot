@@ -1,0 +1,11 @@
+digraph "gcd" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\ljmp w_cond_1\l"];
+  "entry" -> "w_cond_1";
+  "w_cond_1" [label="w_cond_1:\lbr != b 0 w_body_2 w_end_3\l"];
+  "w_cond_1" -> "w_body_2";
+  "w_cond_1" -> "w_end_3";
+  "w_body_2" [label="w_body_2:\lt = mov b\l%t2 = div a b\l%t1 = mul %t2 b\lb = sub a %t1\la = mov t\ljmp w_cond_1\l"];
+  "w_body_2" -> "w_cond_1";
+  "w_end_3" [label="w_end_3:\lres = mov a\lret res\l"];
+}

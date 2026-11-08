@@ -1,0 +1,15 @@
+digraph "test_branch" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\ljmp cmp_t_1\l"];
+  "entry" -> "cmp_t_1";
+  "cmp_t_1" [label="cmp_t_1:\lflag = mov 1\ljmp cmp_end_3\l"];
+  "cmp_t_1" -> "cmp_end_3";
+  "cmp_end_3" [label="cmp_end_3:\lbr == flag 1 then_4 else_6\l"];
+  "cmp_end_3" -> "then_4";
+  "cmp_end_3" -> "else_6";
+  "then_4" [label="then_4:\lres = add x 100\ljmp end_5\l"];
+  "then_4" -> "end_5";
+  "else_6" [label="else_6:\lres = sub x 100\ljmp end_5\l"];
+  "else_6" -> "end_5";
+  "end_5" [label="end_5:\lret res\l"];
+}

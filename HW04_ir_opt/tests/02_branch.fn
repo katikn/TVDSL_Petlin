@@ -1,0 +1,8 @@
+function test_branch(x: int) returns res: int {
+    flag = 2 > 1;
+    if (flag) {
+        res = x + 100;
+    } else {
+        res = x - 100;
+    }
+}

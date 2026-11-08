@@ -1,0 +1,30 @@
+# Оптимизации: alg,const,cse,dce
+
+== test_array ==
+-- IR до оптимизаций --
+entry:
+  astore a 0 50
+  astore a 1 70
+  x = aload a 0
+  y = aload a 1
+  l = alen a
+  %t1 = add x y
+  res = add %t1 l
+  ret res
+-- IR после оптимизаций --
+entry:
+  astore a 0 50
+  astore a 1 70
+  x = aload a 0
+  y = aload a 1
+  l = alen a
+  %t1 = add x y
+  res = add %t1 l
+  ret res
+-- Раскраска временных (после) --
+  %t1: r0
+-- Метрики (до -> после) --
+  instrs     8 ->    8
+  blocks     1 ->    1
+  temps      1 ->    1
+  colors     1 ->    1

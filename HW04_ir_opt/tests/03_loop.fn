@@ -1,0 +1,8 @@
+function gcd(a: int, b: int) returns res: int {
+    while (b != 0) {
+        t = b;
+        b = a - (a / b) * b;
+        a = t;
+    }
+    res = a;
+}

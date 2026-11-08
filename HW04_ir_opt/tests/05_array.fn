@@ -1,0 +1,8 @@
+function test_array(a: int[]) returns res: int {
+    a[0] = 50;
+    a[1] = 70;
+    x = a[0];
+    y = a[1];
+    l = length(a);
+    res = x + y + l;
+}

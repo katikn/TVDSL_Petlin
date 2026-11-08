@@ -1,0 +1,38 @@
+# Оптимизации: alg,const,cse,dce
+
+== gcd ==
+-- IR до оптимизаций --
+entry:
+w_cond_1:
+  br != b 0 w_body_2 w_end_3
+w_body_2:
+  t = mov b
+  %t2 = div a b
+  %t1 = mul %t2 b
+  b = sub a %t1
+  a = mov t
+  jmp w_cond_1
+w_end_3:
+  res = mov a
+  ret res
+-- IR после оптимизаций --
+entry:
+w_cond_1:
+  br != b 0 w_body_2 w_end_3
+w_body_2:
+  t = mov b
+  %t2 = div a b
+  %t1 = mul %t2 b
+  b = sub a %t1
+  a = mov t
+  jmp w_cond_1
+w_end_3:
+  res = mov a
+  ret res
+-- Раскраска временных (после) --
+  %t1: r0, %t2: r0
+-- Метрики (до -> после) --
+  instrs     9 ->    9
+  blocks     4 ->    4
+  temps      2 ->    2
+  colors     1 ->    1

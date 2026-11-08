@@ -1,0 +1,4 @@
+digraph "test_cse_dce" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\l%t2 = mul a b\lt1 = add %t2 42\l%t3 = mov %t2\lt2 = add %t3 42\lres = add t1 t2\lret res\l"];
+}

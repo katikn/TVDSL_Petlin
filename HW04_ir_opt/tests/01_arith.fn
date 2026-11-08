@@ -1,0 +1,8 @@
+function test_arith(x: int) returns res: int {
+    a = 10 + 20 * 2;
+    b = x * 0;
+    c = x + 0;
+    d = x - x;
+    e = c * 1;
+    res = a + b + d + e;
+}

@@ -1,0 +1,277 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "cse",
+    "dce"
+  ],
+  "functions": {
+    "gcd": {
+      "params": [
+        [
+          "a",
+          "int"
+        ],
+        [
+          "b",
+          "int"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "a": "int",
+        "b": "int",
+        "res": "int",
+        "%t1": "int",
+        "%t2": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_cond_1"
+          },
+          {
+            "op": "br",
+            "dst": null,
+            "args": [
+              "b",
+              0
+            ],
+            "aux": [
+              "!=",
+              "w_body_2",
+              "w_end_3"
+            ]
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_body_2"
+          },
+          {
+            "op": "mov",
+            "dst": "t",
+            "args": [
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "div",
+            "dst": "%t2",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "%t1",
+            "args": [
+              "%t2",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "sub",
+            "dst": "b",
+            "args": [
+              "a",
+              "%t1"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mov",
+            "dst": "a",
+            "args": [
+              "t"
+            ],
+            "aux": null
+          },
+          {
+            "op": "jmp",
+            "dst": null,
+            "args": [],
+            "aux": "w_cond_1"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_end_3"
+          },
+          {
+            "op": "mov",
+            "dst": "res",
+            "args": [
+              "a"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 9,
+          "blocks": 4,
+          "temps": 2,
+          "colors": 1
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_cond_1"
+          },
+          {
+            "op": "br",
+            "dst": null,
+            "args": [
+              "b",
+              0
+            ],
+            "aux": [
+              "!=",
+              "w_body_2",
+              "w_end_3"
+            ]
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_body_2"
+          },
+          {
+            "op": "mov",
+            "dst": "t",
+            "args": [
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "div",
+            "dst": "%t2",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "%t1",
+            "args": [
+              "%t2",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "sub",
+            "dst": "b",
+            "args": [
+              "a",
+              "%t1"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mov",
+            "dst": "a",
+            "args": [
+              "t"
+            ],
+            "aux": null
+          },
+          {
+            "op": "jmp",
+            "dst": null,
+            "args": [],
+            "aux": "w_cond_1"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "w_end_3"
+          },
+          {
+            "op": "mov",
+            "dst": "res",
+            "args": [
+              "a"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 9,
+          "blocks": 4,
+          "temps": 2,
+          "colors": 1
+        },
+        "coloring": {
+          "%t1": 0,
+          "%t2": 0
+        },
+        "cfg": {
+          "entry": [
+            "w_cond_1"
+          ],
+          "w_cond_1": [
+            "w_body_2",
+            "w_end_3"
+          ],
+          "w_body_2": [
+            "w_cond_1"
+          ],
+          "w_end_3": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+digraph "test_array" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\lastore a 0 50\lastore a 1 70\lx = aload a 0\ly = aload a 1\ll = alen a\l%t1 = add x y\lres = add %t1 l\lret res\l"];
+}

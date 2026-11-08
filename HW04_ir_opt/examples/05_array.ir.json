@@ -1,0 +1,212 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "cse",
+    "dce"
+  ],
+  "functions": {
+    "test_array": {
+      "params": [
+        [
+          "a",
+          "int[]"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "a": "int[]",
+        "res": "int",
+        "%t1": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "astore",
+            "dst": null,
+            "args": [
+              "a",
+              0,
+              50
+            ],
+            "aux": null
+          },
+          {
+            "op": "astore",
+            "dst": null,
+            "args": [
+              "a",
+              1,
+              70
+            ],
+            "aux": null
+          },
+          {
+            "op": "aload",
+            "dst": "x",
+            "args": [
+              "a",
+              0
+            ],
+            "aux": null
+          },
+          {
+            "op": "aload",
+            "dst": "y",
+            "args": [
+              "a",
+              1
+            ],
+            "aux": null
+          },
+          {
+            "op": "alen",
+            "dst": "l",
+            "args": [
+              "a"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t1",
+            "args": [
+              "x",
+              "y"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "%t1",
+              "l"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 8,
+          "blocks": 1,
+          "temps": 1,
+          "colors": 1
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "astore",
+            "dst": null,
+            "args": [
+              "a",
+              0,
+              50
+            ],
+            "aux": null
+          },
+          {
+            "op": "astore",
+            "dst": null,
+            "args": [
+              "a",
+              1,
+              70
+            ],
+            "aux": null
+          },
+          {
+            "op": "aload",
+            "dst": "x",
+            "args": [
+              "a",
+              0
+            ],
+            "aux": null
+          },
+          {
+            "op": "aload",
+            "dst": "y",
+            "args": [
+              "a",
+              1
+            ],
+            "aux": null
+          },
+          {
+            "op": "alen",
+            "dst": "l",
+            "args": [
+              "a"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t1",
+            "args": [
+              "x",
+              "y"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "%t1",
+              "l"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 8,
+          "blocks": 1,
+          "temps": 1,
+          "colors": 1
+        },
+        "coloring": {
+          "%t1": 0
+        },
+        "cfg": {
+          "entry": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Оптимизации: alg,const,cse,dce
+
+== test_branch ==
+-- IR до оптимизаций --
+entry:
+  br > 2 1 cmp_t_1 cmp_f_2
+cmp_t_1:
+  flag = mov 1
+  jmp cmp_end_3
+cmp_f_2:
+  flag = mov 0
+cmp_end_3:
+  br == flag 1 then_4 else_6
+then_4:
+  res = add x 100
+  jmp end_5
+else_6:
+  res = sub x 100
+end_5:
+  ret res
+-- IR после оптимизаций --
+entry:
+  flag = mov 1
+  br == flag 1 then_4 else_6
+then_4:
+  res = add x 100
+  jmp end_5
+else_6:
+  res = sub x 100
+end_5:
+  ret res
+-- Раскраска временных (после) --
+  (нет временных)
+-- Метрики (до -> после) --
+  instrs     9 ->    6
+  blocks     7 ->    6
+  temps      0 ->    0
+  colors     0 ->    0

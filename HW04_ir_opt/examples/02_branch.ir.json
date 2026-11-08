@@ -1,0 +1,268 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "cse",
+    "dce"
+  ],
+  "functions": {
+    "test_branch": {
+      "params": [
+        [
+          "x",
+          "int"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "x": "int",
+        "res": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "br",
+            "dst": null,
+            "args": [
+              2,
+              1
+            ],
+            "aux": [
+              ">",
+              "cmp_t_1",
+              "cmp_f_2"
+            ]
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "cmp_t_1"
+          },
+          {
+            "op": "mov",
+            "dst": "flag",
+            "args": [
+              1
+            ],
+            "aux": null
+          },
+          {
+            "op": "jmp",
+            "dst": null,
+            "args": [],
+            "aux": "cmp_end_3"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "cmp_f_2"
+          },
+          {
+            "op": "mov",
+            "dst": "flag",
+            "args": [
+              0
+            ],
+            "aux": null
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "cmp_end_3"
+          },
+          {
+            "op": "br",
+            "dst": null,
+            "args": [
+              "flag",
+              1
+            ],
+            "aux": [
+              "==",
+              "then_4",
+              "else_6"
+            ]
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "then_4"
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "x",
+              100
+            ],
+            "aux": null
+          },
+          {
+            "op": "jmp",
+            "dst": null,
+            "args": [],
+            "aux": "end_5"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "else_6"
+          },
+          {
+            "op": "sub",
+            "dst": "res",
+            "args": [
+              "x",
+              100
+            ],
+            "aux": null
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "end_5"
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 9,
+          "blocks": 7,
+          "temps": 0,
+          "colors": 0
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "mov",
+            "dst": "flag",
+            "args": [
+              1
+            ],
+            "aux": null
+          },
+          {
+            "op": "br",
+            "dst": null,
+            "args": [
+              "flag",
+              1
+            ],
+            "aux": [
+              "==",
+              "then_4",
+              "else_6"
+            ]
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "then_4"
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "x",
+              100
+            ],
+            "aux": null
+          },
+          {
+            "op": "jmp",
+            "dst": null,
+            "args": [],
+            "aux": "end_5"
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "else_6"
+          },
+          {
+            "op": "sub",
+            "dst": "res",
+            "args": [
+              "x",
+              100
+            ],
+            "aux": null
+          },
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "end_5"
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 6,
+          "blocks": 6,
+          "temps": 0,
+          "colors": 0
+        },
+        "coloring": {},
+        "cfg": {
+          "entry": [
+            "cmp_t_1"
+          ],
+          "cmp_t_1": [
+            "cmp_end_3"
+          ],
+          "cmp_end_3": [
+            "then_4",
+            "else_6"
+          ],
+          "then_4": [
+            "end_5"
+          ],
+          "else_6": [
+            "end_5"
+          ],
+          "end_5": []
+        }
+      }
+    }
+  }
+}

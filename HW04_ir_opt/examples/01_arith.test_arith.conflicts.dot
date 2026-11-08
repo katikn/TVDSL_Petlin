@@ -1,0 +1,3 @@
+graph "test_arith" {
+  node [style=filled, colorscheme=set312];
+}

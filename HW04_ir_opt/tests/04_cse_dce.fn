@@ -1,0 +1,7 @@
+function test_cse_dce(a: int, b: int) returns res: int {
+    dead1 = a * 100 + b;
+    dead2 = dead1 * 2;
+    t1 = a * b + 42;
+    t2 = a * b + 42;
+    res = t1 + t2;
+}

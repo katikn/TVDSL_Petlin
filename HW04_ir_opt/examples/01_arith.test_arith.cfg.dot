@@ -1,0 +1,4 @@
+digraph "test_arith" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\lc = mov x\le = mov c\lres = add 50 e\lret res\l"];
+}

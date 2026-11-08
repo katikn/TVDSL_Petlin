@@ -1,0 +1,29 @@
+# Оптимизации: alg,const,cse,dce
+
+== test_cse_dce ==
+-- IR до оптимизаций --
+entry:
+  %t1 = mul a 100
+  dead1 = add %t1 b
+  dead2 = mul dead1 2
+  %t2 = mul a b
+  t1 = add %t2 42
+  %t3 = mul a b
+  t2 = add %t3 42
+  res = add t1 t2
+  ret res
+-- IR после оптимизаций --
+entry:
+  %t2 = mul a b
+  t1 = add %t2 42
+  %t3 = mov %t2
+  t2 = add %t3 42
+  res = add t1 t2
+  ret res
+-- Раскраска временных (после) --
+  %t2: r0, %t3: r0
+-- Метрики (до -> после) --
+  instrs     9 ->    6
+  blocks     1 ->    1
+  temps      3 ->    2
+  colors     1 ->    1

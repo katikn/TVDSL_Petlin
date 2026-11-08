@@ -1,0 +1,208 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "cse",
+    "dce"
+  ],
+  "functions": {
+    "test_cse_dce": {
+      "params": [
+        [
+          "a",
+          "int"
+        ],
+        [
+          "b",
+          "int"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "a": "int",
+        "b": "int",
+        "res": "int",
+        "%t1": "int",
+        "%t2": "int",
+        "%t3": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "mul",
+            "dst": "%t1",
+            "args": [
+              "a",
+              100
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "dead1",
+            "args": [
+              "%t1",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "dead2",
+            "args": [
+              "dead1",
+              2
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "%t2",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "t1",
+            "args": [
+              "%t2",
+              42
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "%t3",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "t2",
+            "args": [
+              "%t3",
+              42
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "t1",
+              "t2"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 9,
+          "blocks": 1,
+          "temps": 3,
+          "colors": 1
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "mul",
+            "dst": "%t2",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "t1",
+            "args": [
+              "%t2",
+              42
+            ],
+            "aux": null
+          },
+          {
+            "op": "mov",
+            "dst": "%t3",
+            "args": [
+              "%t2"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "t2",
+            "args": [
+              "%t3",
+              42
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "t1",
+              "t2"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 6,
+          "blocks": 1,
+          "temps": 2,
+          "colors": 1
+        },
+        "coloring": {
+          "%t2": 0,
+          "%t3": 0
+        },
+        "cfg": {
+          "entry": []
+        }
+      }
+    }
+  }
+}
