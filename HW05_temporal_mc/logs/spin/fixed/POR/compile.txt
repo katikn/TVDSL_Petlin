@@ -1,0 +1,3 @@
+$ /usr/bin/cc -O2 -o /var/folders/y1/kvhwlpld3d75tsq7pv5qp8jr0000gn/T/hw05_spin_thmdgrot/pan pan.c
+
+[exit=0; wall_ms=805.948; peak_rss_mib=None]

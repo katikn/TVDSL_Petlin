@@ -1,0 +1,7 @@
+$ /usr/bin/cc --version
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+[exit=0; wall_ms=206.838; peak_rss_mib=None]

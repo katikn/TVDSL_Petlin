@@ -1,0 +1,58 @@
+$ /usr/bin/time -l /var/folders/y1/kvhwlpld3d75tsq7pv5qp8jr0000gn/T/hw05_spin_thmdgrot/pan -a -N s1_no_error -c1 -m10000 -w20
+pan: ltl formula s1_no_error
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Bit statespace search for:
+	never claim         	+ (s1_no_error)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 28 byte, depth reached 11, errors: 0
+        6 states, stored
+        1 states, matched
+        7 transitions (= stored+matched)
+        0 atomic steps
+
+hash factor: 174763 (best if > 100.)
+
+bits set per state: 3 (-k3)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.125	memory used for hash array (-w20)
+    0.076	memory used for bit stack
+    0.534	memory used for DFS stack (-m10000)
+    0.855	total actual memory usage
+
+
+unreached in proctype Protocol
+	model.pml:56, state 34, "-end-"
+	(1 of 34 states)
+unreached in claim s1_no_error
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+        0.47 real         0.00 user         0.00 sys
+             2179072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 276  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  19  involuntary context switches
+            10962993  instructions retired
+             8268344  cycles elapsed
+             1770240  peak memory footprint
+
+[exit=0; wall_ms=474.127; peak_rss_mib=2.078125]

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+/pan
+/pan.[bchmt]
+/_spin_nvr.tmp

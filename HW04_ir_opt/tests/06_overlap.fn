@@ -1,0 +1,3 @@
+function test_overlap(x: int, y: int) returns res: int {
+    res = (x + 10) * (y + 20);
+}

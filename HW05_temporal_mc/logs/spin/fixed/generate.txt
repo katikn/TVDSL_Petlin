@@ -1,0 +1,12 @@
+$ /opt/homebrew/bin/spin -a model.pml
+ltl s1_no_error: [] ((phase!=error))
+ltl s2_pending: [] ((! ((phase==ack))) || (pending))
+ltl s3_matching_id: [] ((! ((phase==ack))) || ((request_id==response_id)))
+ltl l1_response: [] ((! ((phase==waiting))) || (<> ((((phase==ack)) && (pending)) && ((request_id==response_id)))))
+ltl l2_recurrence: [] (<> ((phase==idle)))
+  the model contains 5 never claims: l2_recurrence, l1_response, s3_matching_id, s2_pending, s1_no_error
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N s1_no_error)
+  or use e.g.: spin -search -ltl s1_no_error model.pml
+
+[exit=0; wall_ms=85.988; peak_rss_mib=None]

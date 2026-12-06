@@ -1,0 +1,63 @@
+
+=== fixed ===
+Reachable states: 6; edges: 6
+  idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+  waiting(p=1, q=1, a=0) -> ack(p=1, q=1, a=1)
+  ack(p=1, q=1, a=1) -> idle(p=0, q=1, a=1)
+  idle(p=0, q=1, a=1) -> waiting(p=1, q=0, a=1)
+  waiting(p=1, q=0, a=1) -> ack(p=1, q=0, a=0)
+  ack(p=1, q=0, a=0) -> idle(p=0, q=0, a=0)
+S1: TRUE
+S2: TRUE
+S3: TRUE
+L1: TRUE
+L2: TRUE
+AF valid_ack iterations: [2, 4, 6]
+AF idle iterations: [2, 4, 6]
+
+=== stall ===
+Reachable states: 6; edges: 8
+  idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+  waiting(p=1, q=1, a=0) -> ack(p=1, q=1, a=1), waiting(p=1, q=1, a=0)
+  ack(p=1, q=1, a=1) -> idle(p=0, q=1, a=1)
+  idle(p=0, q=1, a=1) -> waiting(p=1, q=0, a=1)
+  waiting(p=1, q=0, a=1) -> ack(p=1, q=0, a=0), waiting(p=1, q=0, a=1)
+  ack(p=1, q=0, a=0) -> idle(p=0, q=0, a=0)
+S1: TRUE
+S2: TRUE
+S3: TRUE
+L1: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+L2: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+AF valid_ack iterations: [2]
+AF idle iterations: [2, 4]
+
+=== faulty ===
+Reachable states: 14; edges: 18
+  idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0), ack(p=0, q=0, a=0)
+  waiting(p=1, q=1, a=0) -> ack(p=1, q=1, a=1), ack(p=1, q=1, a=0)
+  ack(p=0, q=0, a=0) -> error(p=0, q=0, a=0)
+  ack(p=1, q=1, a=1) -> idle(p=0, q=1, a=1)
+  ack(p=1, q=1, a=0) -> error(p=1, q=1, a=0)
+  error(p=0, q=0, a=0) -> error(p=0, q=0, a=0)
+  idle(p=0, q=1, a=1) -> waiting(p=1, q=0, a=1), ack(p=0, q=1, a=1)
+  error(p=1, q=1, a=0) -> error(p=1, q=1, a=0)
+  waiting(p=1, q=0, a=1) -> ack(p=1, q=0, a=0), ack(p=1, q=0, a=1)
+  ack(p=0, q=1, a=1) -> error(p=0, q=1, a=1)
+  ack(p=1, q=0, a=0) -> idle(p=0, q=0, a=0)
+  ack(p=1, q=0, a=1) -> error(p=1, q=0, a=1)
+  error(p=0, q=1, a=1) -> error(p=0, q=1, a=1)
+  error(p=1, q=0, a=1) -> error(p=1, q=0, a=1)
+S1: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> ack(p=0, q=0, a=0) -> error(p=0, q=0, a=0)
+S2: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> ack(p=0, q=0, a=0)
+S3: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0) -> ack(p=1, q=1, a=0)
+L1: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+L2: FALSE
+  Shortest prefix to a violating state: idle(p=0, q=0, a=0) -> waiting(p=1, q=1, a=0)
+AF valid_ack iterations: [2]
+AF idle iterations: [2, 4]

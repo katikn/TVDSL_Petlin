@@ -1,0 +1,190 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "cse",
+    "dce"
+  ],
+  "functions": {
+    "test_arith": {
+      "params": [
+        [
+          "x",
+          "int"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "x": "int",
+        "res": "int",
+        "%t1": "int",
+        "%t2": "int",
+        "%t3": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "mul",
+            "dst": "%t1",
+            "args": [
+              20,
+              2
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "a",
+            "args": [
+              10,
+              "%t1"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "b",
+            "args": [
+              "x",
+              0
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "c",
+            "args": [
+              "x",
+              0
+            ],
+            "aux": null
+          },
+          {
+            "op": "sub",
+            "dst": "d",
+            "args": [
+              "x",
+              "x"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "e",
+            "args": [
+              "c",
+              1
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t3",
+            "args": [
+              "a",
+              "b"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t2",
+            "args": [
+              "%t3",
+              "d"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              "%t2",
+              "e"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 10,
+          "blocks": 1,
+          "temps": 3,
+          "colors": 1
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "mov",
+            "dst": "c",
+            "args": [
+              "x"
+            ],
+            "aux": null
+          },
+          {
+            "op": "mov",
+            "dst": "e",
+            "args": [
+              "c"
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "res",
+            "args": [
+              50,
+              "e"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 4,
+          "blocks": 1,
+          "temps": 0,
+          "colors": 0
+        },
+        "coloring": {},
+        "cfg": {
+          "entry": []
+        }
+      }
+    }
+  }
+}

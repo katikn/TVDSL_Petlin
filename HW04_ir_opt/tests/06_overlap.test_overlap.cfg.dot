@@ -1,0 +1,4 @@
+digraph "test_overlap" {
+  node [shape=box, fontname=monospace];
+  "entry" [label="entry:\l%t1 = add x 10\l%t2 = add y 20\lres = mul %t1 %t2\lret res\l"];
+}

@@ -1,0 +1,144 @@
+{
+  "passes": [
+    "alg",
+    "const",
+    "dce"
+  ],
+  "functions": {
+    "test_overlap": {
+      "params": [
+        [
+          "x",
+          "int"
+        ],
+        [
+          "y",
+          "int"
+        ]
+      ],
+      "returns": [
+        [
+          "res",
+          "int"
+        ]
+      ],
+      "uses": [],
+      "types": {
+        "x": "int",
+        "y": "int",
+        "res": "int",
+        "%t1": "int",
+        "%t2": "int"
+      },
+      "before": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "add",
+            "dst": "%t1",
+            "args": [
+              "x",
+              10
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t2",
+            "args": [
+              "y",
+              20
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "res",
+            "args": [
+              "%t1",
+              "%t2"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 4,
+          "blocks": 1,
+          "temps": 2,
+          "colors": 2
+        }
+      },
+      "after": {
+        "code": [
+          {
+            "op": "label",
+            "dst": null,
+            "args": [],
+            "aux": "entry"
+          },
+          {
+            "op": "add",
+            "dst": "%t1",
+            "args": [
+              "x",
+              10
+            ],
+            "aux": null
+          },
+          {
+            "op": "add",
+            "dst": "%t2",
+            "args": [
+              "y",
+              20
+            ],
+            "aux": null
+          },
+          {
+            "op": "mul",
+            "dst": "res",
+            "args": [
+              "%t1",
+              "%t2"
+            ],
+            "aux": null
+          },
+          {
+            "op": "ret",
+            "dst": null,
+            "args": [
+              "res"
+            ],
+            "aux": null
+          }
+        ],
+        "metrics": {
+          "instrs": 4,
+          "blocks": 1,
+          "temps": 2,
+          "colors": 2
+        },
+        "coloring": {
+          "%t1": 0,
+          "%t2": 1
+        },
+        "cfg": {
+          "entry": []
+        }
+      }
+    }
+  }
+}

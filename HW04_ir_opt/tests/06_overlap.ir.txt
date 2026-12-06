@@ -1,0 +1,22 @@
+# Оптимизации: alg,const,dce
+
+== test_overlap ==
+-- IR до оптимизаций --
+entry:
+  %t1 = add x 10
+  %t2 = add y 20
+  res = mul %t1 %t2
+  ret res
+-- IR после оптимизаций --
+entry:
+  %t1 = add x 10
+  %t2 = add y 20
+  res = mul %t1 %t2
+  ret res
+-- Раскраска временных (после) --
+  %t1: r0, %t2: r1
+-- Метрики (до -> после) --
+  instrs     4 ->    4
+  blocks     1 ->    1
+  temps      2 ->    2
+  colors     2 ->    2

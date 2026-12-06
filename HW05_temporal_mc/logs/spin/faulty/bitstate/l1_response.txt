@@ -1,0 +1,55 @@
+$ /usr/bin/time -l /var/folders/y1/kvhwlpld3d75tsq7pv5qp8jr0000gn/T/hw05_spin_8ae8skc8/pan -a -N l1_response -c1 -m10000 -w20
+pan: ltl formula l1_response
+pan:1: acceptance cycle (at depth 6)
+pan: wrote model.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Partial Order Reduction
+
+Bit statespace search for:
+	never claim         	+ (l1_response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 28 byte, depth reached 7, errors: 1
+        5 states, stored (6 visited)
+        1 states, matched
+        7 transitions (= visited+matched)
+        0 atomic steps
+
+hash factor: 174763 (best if > 100.)
+
+bits set per state: 3 (-k3)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.125	memory used for hash array (-w20)
+    0.076	memory used for bit stack
+    0.534	memory used for DFS stack (-m10000)
+    0.855	total actual memory usage
+
+
+
+pan: elapsed time 0 seconds
+        0.00 real         0.00 user         0.00 sys
+             2179072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 276  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                   4  involuntary context switches
+            11419665  instructions retired
+             4739762  cycles elapsed
+             1770240  peak memory footprint
+
+[exit=0; wall_ms=4.305; peak_rss_mib=2.078125]

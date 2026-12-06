@@ -1,0 +1,7 @@
+macOS-26.2-arm64-arm-64bit-Mach-O
+Python 3.14.3
+Spin: Spin Version 6.5.2 -- 6 December 2019
+C compiler: Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin

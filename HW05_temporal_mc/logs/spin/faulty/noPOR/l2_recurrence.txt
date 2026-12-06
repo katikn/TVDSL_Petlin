@@ -1,0 +1,51 @@
+$ /usr/bin/time -l /var/folders/y1/kvhwlpld3d75tsq7pv5qp8jr0000gn/T/hw05_spin_8ae8skc8/pan -a -N l2_recurrence -c1 -m10000 -w20
+pan: ltl formula l2_recurrence
+pan:1: acceptance cycle (at depth 6)
+pan: wrote model.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+
+Full statespace search for:
+	never claim         	+ (l2_recurrence)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 28 byte, depth reached 7, errors: 1
+        6 states, stored (8 visited)
+        0 states, matched
+        8 transitions (= visited+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+    8.000	memory used for hash table (-w20)
+    0.534	memory used for DFS stack (-m10000)
+    8.730	total actual memory usage
+
+
+
+pan: elapsed time 0 seconds
+        0.05 real         0.00 user         0.00 sys
+            10403840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 770  page reclaims
+                  11  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 141  involuntary context switches
+            17380555  instructions retired
+            13666701  cycles elapsed
+            10011456  peak memory footprint
+
+[exit=0; wall_ms=57.843; peak_rss_mib=9.921875]

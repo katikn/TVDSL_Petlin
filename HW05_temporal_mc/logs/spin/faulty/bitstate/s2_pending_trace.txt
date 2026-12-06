@@ -1,0 +1,49 @@
+$ /opt/homebrew/bin/spin -t -p -g -k model.pml.trail model.pml
+ltl s1_no_error: [] ((phase!=error))
+ltl s2_pending: [] ((! ((phase==ack))) || (pending))
+ltl s3_matching_id: [] ((! ((phase==ack))) || ((request_id==response_id)))
+ltl l1_response: [] ((! ((phase==waiting))) || (<> ((((phase==ack)) && (pending)) && ((request_id==response_id)))))
+ltl l2_recurrence: [] (<> ((phase==idle)))
+starting claim 2
+Never claim moves to line 13	[(1)]
+  2:	proc  0 (Protocol:1) model.pml:17 (state 5)	[((phase==idle))]
+  2:	proc  0 (Protocol:1) model.pml:19 (state 2)	[phase = waiting]
+		phase = waiting
+  2:	proc  0 (Protocol:1) model.pml:20 (state 3)	[pending = 1]
+		phase = waiting
+		pending = 1
+  2:	proc  0 (Protocol:1) model.pml:21 (state 4)	[request_id = !(request_id)]
+		phase = waiting
+		pending = 1
+		request_id = 1
+  4:	proc  0 (Protocol:1) model.pml:32 (state 16)	[((phase==waiting))]
+  4:	proc  0 (Protocol:1) model.pml:34 (state 14)	[phase = ack]
+		phase = ack
+  4:	proc  0 (Protocol:1) model.pml:35 (state 15)	[response_id = request_id]
+		phase = ack
+		response_id = 1
+  6:	proc  0 (Protocol:1) model.pml:42 (state 24)	[((((phase==ack)&&pending)&&(request_id==response_id)))]
+  6:	proc  0 (Protocol:1) model.pml:44 (state 22)	[phase = idle]
+		phase = idle
+  6:	proc  0 (Protocol:1) model.pml:45 (state 23)	[pending = 0]
+		phase = idle
+		pending = 0
+  8:	proc  0 (Protocol:1) model.pml:23 (state 9)	[((1&&(phase==idle)))]
+  8:	proc  0 (Protocol:1) model.pml:25 (state 7)	[phase = ack]
+		phase = ack
+  8:	proc  0 (Protocol:1) model.pml:26 (state 8)	[response_id = request_id]
+		phase = ack
+spin: _spin_nvr.tmp:12, Error: assertion violated
+spin: text of failed assertion: assert(!(!((!((phase==ack))||pending))))
+Never claim moves to line 12	[assert(!(!((!((phase==ack))||pending))))]
+spin: trail ends after 9 steps
+#processes: 1
+		phase = ack
+		pending = 0
+		request_id = 1
+		response_id = 1
+  9:	proc  0 (Protocol:1) model.pml:16 (state 31)
+  9:	proc  - (s2_pending:1) _spin_nvr.tmp:11 (state 6)
+1 processes created
+
+[exit=0; wall_ms=40.130; peak_rss_mib=None]
