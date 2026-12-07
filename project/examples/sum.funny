@@ -1,0 +1,8 @@
+sum(n:int) requires n >= 0 returns r:int ensures r >= 0 uses i {
+    i = 0;
+    r = 0;
+    while (i < n) invariant i >= 0 {
+        r = r + i;
+        i = i + 1;
+    }
+}

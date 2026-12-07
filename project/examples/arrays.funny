@@ -1,0 +1,14 @@
+copy(a:int[]) returns b:int[] {
+    b = a;
+    b[1] = 99;
+}
+
+growarray() returns a:int[] {
+    a[0] = 42;
+    a[3] = 17;
+}
+
+size() returns r:int uses a {
+    a[3] = 17;
+    r = length(a);
+}
