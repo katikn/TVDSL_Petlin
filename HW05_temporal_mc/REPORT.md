@@ -87,8 +87,7 @@ Bitstate потребляет примерно в 4,8 раза меньше па
 Запуск:
 
 ```bash
-python3 check_graph.py
-python3 run.py
+bash run.sh
 ```
 
 Логи: [граф](logs/graph.txt), [результаты Spin](logs/RESULTS.md), [CSV](logs/summary.csv), [трассы](logs/spin/), [окружение](logs/environment.txt).
