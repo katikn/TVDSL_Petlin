@@ -1,0 +1,48 @@
+pan: ltl formula l1_response
+pan:1: acceptance cycle (at depth 6)
+pan: wrote model.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+
+Full statespace search for:
+	never claim         	+ (l1_response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 28 byte, depth reached 7, errors: 1
+        5 states, stored
+        0 states, matched
+        5 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+    8.000	memory used for hash table (-w20)
+    0.534	memory used for DFS stack (-m10000)
+    8.730	total actual memory usage
+
+
+
+pan: elapsed time 0 seconds
+        0.00 real         0.00 user         0.00 sys
+            10371072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 778  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                   7  involuntary context switches
+            15301341  instructions retired
+             6389979  cycles elapsed
+             9978688  peak memory footprint

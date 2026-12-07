@@ -1,0 +1,39 @@
+ltl s1_no_error: [] ((phase!=error))
+ltl s2_pending: [] ((! ((phase==ack))) || (pending))
+ltl s3_matching_id: [] ((! ((phase==ack))) || ((request_id==response_id)))
+ltl l1_response: [] ((! ((phase==waiting))) || (<> ((((phase==ack)) && (pending)) && ((request_id==response_id)))))
+ltl l2_recurrence: [] (<> ((phase==idle)))
+starting claim 5
+Never claim moves to line 42	[(1)]
+  2:	proc  0 (Protocol:1) model.pml:17 (state 5)	[((phase==idle))]
+  2:	proc  0 (Protocol:1) model.pml:19 (state 2)	[phase = waiting]
+		phase = waiting
+  2:	proc  0 (Protocol:1) model.pml:20 (state 3)	[pending = 1]
+		phase = waiting
+		pending = 1
+  2:	proc  0 (Protocol:1) model.pml:21 (state 4)	[request_id = !(request_id)]
+		phase = waiting
+		pending = 1
+		request_id = 1
+Never claim moves to line 41	[(!((phase==idle)))]
+  4:	proc  0 (Protocol:1) model.pml:37 (state 20)	[((1&&(phase==waiting)))]
+  4:	proc  0 (Protocol:1) model.pml:39 (state 18)	[phase = ack]
+		phase = ack
+  4:	proc  0 (Protocol:1) model.pml:40 (state 19)	[response_id = !(request_id)]
+		phase = ack
+Never claim moves to line 46	[(!((phase==idle)))]
+  6:	proc  0 (Protocol:1) model.pml:47 (state 27)	[(((phase==ack)&&!((((phase==ack)&&pending)&&(request_id==response_id)))))]
+  6:	proc  0 (Protocol:1) model.pml:49 (state 26)	[phase = error]
+		phase = error
+  <<<<<START OF CYCLE>>>>>
+  8:	proc  0 (Protocol:1) model.pml:51 (state 30)	[((phase==error))]
+  8:	proc  0 (Protocol:1) model.pml:53 (state 29)	[(1)]
+spin: trail ends after 8 steps
+#processes: 1
+		phase = error
+		pending = 1
+		request_id = 1
+		response_id = 0
+  8:	proc  0 (Protocol:1) model.pml:16 (state 31)
+  8:	proc  - (l2_recurrence:1) _spin_nvr.tmp:45 (state 10)
+1 processes created

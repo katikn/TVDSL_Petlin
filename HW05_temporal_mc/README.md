@@ -10,5 +10,5 @@ bash run.sh
 **2. Просмотр результатов**
 
 ```bash
-cat logs/RESULTS.md
+cat logs/recheck/RESULTS.md
 ```

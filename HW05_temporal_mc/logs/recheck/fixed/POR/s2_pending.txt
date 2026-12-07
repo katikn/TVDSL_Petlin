@@ -1,0 +1,52 @@
+pan: ltl formula s2_pending
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (s2_pending)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 28 byte, depth reached 11, errors: 0
+        6 states, stored
+        1 states, matched
+        7 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+    8.000	memory used for hash table (-w20)
+    0.534	memory used for DFS stack (-m10000)
+    8.730	total actual memory usage
+
+
+unreached in proctype Protocol
+	model.pml:56, state 34, "-end-"
+	(1 of 34 states)
+unreached in claim s2_pending
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+        0.00 real         0.00 user         0.00 sys
+            10371072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 778  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                   7  involuntary context switches
+            13994970  instructions retired
+             6650078  cycles elapsed
+             9978688  peak memory footprint
