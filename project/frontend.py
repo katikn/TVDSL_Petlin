@@ -118,11 +118,13 @@ class ProjectTypeChecker(TypeChecker):
         super().__init__()
         self.parameters = set()
 
+    # Добавляет переменную в таблицу символов
     def define(self, var):
         symbol = Symbol(var.name, var.type_str, var.line, var.col, var.type_str is None)
         if not self.current_scope.define(var.name, symbol):
             self.error(f'Повторное имя {var.name}', var.line, var.col)
 
+    # Проверяет функцию, её параметры, контракты и тело
     def check_function(self, node):
         self.current_function = self.functions.get(node.name)
         self.enter_scope()
@@ -153,12 +155,14 @@ class ProjectTypeChecker(TypeChecker):
         self.parameters = set()
         self.current_function = None
 
+    # Проверяет, что контракт является предикатом
     def check_condition(self, expr, context):
         if expr is not None:
             actual = self.check_expression(expr)
             if actual not in ('bool', 'error'):
                 self.error(f'{context}: требуется предикат', expr.line, expr.col)
 
+    # Проверяет присваивание и выводит тип переменной
     def assign(self, name, actual, stmt):
         if name in self.parameters:
             self.error(f'Нельзя изменять параметр {name}', stmt.line, stmt.col)
@@ -176,6 +180,7 @@ class ProjectTypeChecker(TypeChecker):
         elif symbol.type_str != actual:
             self.error(f'{name}: ожидался {symbol.type_str}, получен {actual}', stmt.line, stmt.col)
 
+    # Проверяет инструкции и множественные присваивания
     def check_statement(self, stmt):
         if isinstance(stmt, BlockStmtNode):
             for child in stmt.statements:
