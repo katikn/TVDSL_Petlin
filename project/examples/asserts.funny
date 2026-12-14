@@ -1,0 +1,9 @@
+positive(x:int) => x>0
+check(x:int) requires true returns r:int ensures r==x {
+    assert positive(x);
+    r=x;
+}
+assumption(x:int) returns r:int {
+    assume x>0;
+    r=x;
+}

@@ -1,0 +1,12 @@
+pair(x:int) returns a:int,b:int {
+    a=x;
+    b=x+1;
+}
+usepair(x:int) returns r:int uses a,b {
+    a,b=pair(x);
+    r=a+b;
+}
+fact(n:int) returns r:int {
+    if (n<=1) r=1;
+    else r=n*fact(n-1);
+}

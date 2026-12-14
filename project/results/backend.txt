@@ -1,0 +1,22 @@
+test_arithmetic_overflow (test_backend.BackendTests.test_arithmetic_overflow) ... ok
+test_array_copy (test_backend.BackendTests.test_array_copy) ... ok
+test_array_equality (test_backend.BackendTests.test_array_equality) ... ok
+test_array_grow (test_backend.BackendTests.test_array_grow) ... ok
+test_array_return_and_length (test_backend.BackendTests.test_array_return_and_length) ... ok
+test_assert_and_assume (test_backend.BackendTests.test_assert_and_assume) ... ok
+test_division_min (test_backend.BackendTests.test_division_min) ... ok
+test_division_not_deleted (test_backend.BackendTests.test_division_not_deleted) ... ok
+test_formula_call (test_backend.BackendTests.test_formula_call) ... ok
+test_loop_and_if (test_backend.BackendTests.test_loop_and_if) ... ok
+test_negative_write (test_backend.BackendTests.test_negative_write) ... ok
+test_opt_and_cfg (test_backend.BackendTests.test_opt_and_cfg) ... ok
+test_read_not_deleted (test_backend.BackendTests.test_read_not_deleted) ... ok
+test_recursive (test_backend.BackendTests.test_recursive) ... ok
+test_short_circuit (test_backend.BackendTests.test_short_circuit) ... ok
+test_tuple (test_backend.BackendTests.test_tuple) ... ok
+test_tuple_assignment_order (test_backend.BackendTests.test_tuple_assignment_order) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 43.937s
+
+OK

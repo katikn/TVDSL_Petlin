@@ -1,0 +1,7 @@
+add_zero: unsat
+mul_one: unsat
+bad_add: sat
+(
+  (define-fun x () (_ BitVec 32)
+    #x00000000)
+)

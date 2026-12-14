@@ -1,0 +1,11 @@
+divzero(x:int) returns r:int uses unused {
+    unused=x/x;
+    r=5;
+}
+readbad() returns r:int uses a:int[],unused {
+    unused=a[0];
+    r=5;
+}
+writebad() returns a:int[] {
+    a[-1]=4;
+}
